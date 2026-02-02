@@ -23,12 +23,21 @@ class UserProfile(models.Model):
     matchCommission = models.FloatField(default=0)
     sessionCommission = models.FloatField(default=0)
 
+    casinoShare = models.FloatField(default=0)
+   
     created_by = models.ForeignKey(
         'self',
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name='downline'
+    )
+    mapped_under = models.ForeignKey(
+        'self',
+        on_delete=models.PROTECT,   # prevents breaking hierarchy
+        null=True,
+        blank=True,
+        related_name='direct_downlines'
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
